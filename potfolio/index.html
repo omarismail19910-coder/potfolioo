@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Mohamed Ismail | Portfolio</title>
+<style>
+  :root { 
+    --accent: #25D366; 
+    --bg: #121212; 
+    --text: #e0e0e0; 
+    --nav-bg: #1a1a1a; 
+    --card-bg: #1e1e1e; 
+    --hero-bg: #000000; 
+    --border: #333333; 
+  }
+
+  body.light-theme {
+    --bg: #ffffff;
+    --text: #333333;
+    --nav-bg: #ffffff;
+    --card-bg: #f4f4f4;
+    --hero-bg: #111111;
+    --border: #eeeeee;
+  }
+
+  body { 
+    margin: 0; 
+    font-family: 'Segoe UI', Tahoma, sans-serif; 
+    background: var(--bg); 
+    color: var(--text); 
+    line-height: 1.6; 
+    transition: background 0.4s ease, color 0.4s ease; 
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .theme-circle {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: 55px;
+    height: 55px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    z-index: 2000;
+  }
+  .theme-icon { font-size: 22px; color: white; user-select: none; }
+
+  .hero { background: var(--hero-bg); color: #fff; padding: 60px 20px; text-align: center; }
+  .hero h1 { margin: 0; font-size: 2.2rem; font-weight: bold; }
+  
+  .lang-bar { margin: 15px 0; display: flex; justify-content: center; gap: 10px; }
+  .lang-bar button { 
+    background: transparent; border: 1px solid rgba(255,255,255,0.3); color: #fff; 
+    padding: 5px 12px; cursor: pointer; font-size: 0.8rem;
+  }
+
+  .wa-hero-btn { background: var(--accent); color: #fff; border: none; padding: 12px 30px; border-radius: 50px; font-weight: bold; text-decoration: none; display: inline-block; font-size: 0.9rem; }
+
+  nav { 
+    background: var(--nav-bg); 
+    border-bottom: 1px solid var(--border); 
+    display: flex; 
+    justify-content: center; 
+    gap: 15px; 
+    padding: 15px; 
+    position: sticky; 
+    top: 0; 
+    z-index: 100; 
+    overflow-x: auto;
+  }
+  nav a { text-decoration: none; color: var(--text); font-weight: bold; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 1px; white-space: nowrap; }
+
+  section { padding: 40px 20px; max-width: 1100px; margin: auto; }
+  .section-title { text-align: center; margin-bottom: 30px; font-size: 1.4rem; text-transform: uppercase; letter-spacing: 2px; }
+  
+  .featured-container { display: grid; grid-template-columns: 1fr; gap: 20px; }
+  
+  .project-box { background: #000; border-radius: 8px; overflow: hidden; cursor: pointer; position: relative; height: 350px; border: 1px solid var(--border); }
+  .project-box img { width: 100%; height: 100%; object-fit: cover; opacity: 0.7; }
+  .project-label { position: absolute; bottom: 20px; left: 20px; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+  .project-label h3 { margin: 0; font-size: 1.2rem; }
+
+  .contact-box { background: var(--card-bg); border-radius: 12px; padding: 40px 20px; text-align: center; margin: 0 20px 40px 20px; }
+  .wa-btn-small { display: inline-block; background: var(--accent); color: white; padding: 12px 30px; text-decoration: none; border-radius: 50px; font-weight: bold; margin-top: 15px; }
+
+  .gallery-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg); z-index: 1000; overflow-y: auto; }
+  .close-btn { position: fixed; top: 10px; right: 20px; font-size: 40px; cursor: pointer; z-index: 1100; color: var(--text); }
+  .gallery-content { padding: 60px 15px; text-align: center; max-width: 800px; margin: auto; }
+  .gallery-content img { width: 100%; margin-bottom: 15px; border-radius: 8px; }
+
+  footer { text-align: center; padding: 30px; border-top: 1px solid var(--border); font-size: 0.7rem; color: #666; }
+
+  @media (min-width: 768px) {
+    .hero h1 { font-size: 3.5rem; }
+    nav { gap: 40px; }
+    .featured-container { grid-template-columns: 1fr 1fr; }
+    .project-box { height: 500px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="theme-circle" onclick="toggleTheme()" id="themeBtn">
+  <span class="theme-icon" id="themeIcon">☀️</span>
+</div>
+
+<header class="hero">
+  <h1>Mohamed Ismail</h1>
+  <p class="en">Interior Architecture • 20+ Years Excellence</p>
+  <p class="ar" style="display:none;">هندسة التصميم الداخلي • أكثر من 20 عاماً من التميز</p>
+  <div class="lang-bar">
+    <button onclick="setLang('en')">EN</button>
+    <button onclick="setLang('ar')">AR</button>
+  </div>
+  <a href="https://wa.me/96596980066" class="wa-hero-btn">WhatsApp Chat</a>
+</header>
+
+<nav>
+  <a href="#design" class="en">Design</a><a href="#design" class="ar" style="display:none;">التصميم</a>
+  <a href="#execution" class="en">Execution</a><a href="#execution" class="ar" style="display:none;">التنفيذ</a>
+  <a href="#contact" class="en">Contact</a><a href="#contact" class="ar" style="display:none;">اتصال</a>
+</nav>
+
+<section id="design">
+  <h2 class="section-title">Design Concepts</h2>
+  <div class="featured-container">
+    <div class="project-box" onclick="showGallery('g1')">
+      <img src="image_1bbc94.jpg">
+      <div class="project-label"><h3>Heavy Hit Concept</h3></div>
+    </div>
+    <div class="project-box" onclick="showGallery('g2')">
+      <img src="arzag_1.jpg">
+      <div class="project-label"><h3>Arzag Lounge</h3></div>
+    </div>
+  </div>
+</section>
+
+<section id="execution">
+  <h2 class="section-title">Execution Details</h2>
+  <div class="featured-container">
+    <div class="project-box" onclick="showGallery('g3')">
+      <img src="image_1bbc52.jpg">
+      <div class="project-label"><h3>Modern Office Execution</h3></div>
+    </div>
+    <div class="project-box" onclick="showGallery('g4')">
+      <img src="image_1bb8b3.jpg">
+      <div class="project-label"><h3>Technical Finishing</h3></div>
+    </div>
+  </div>
+</section>
+
+<div class="contact-box" id="contact">
+  <h2>Let's Design Your Space</h2>
+  <p>Based in Kuwait • Available Internationally</p>
+  <a href="https://wa.me/96596980066" class="wa-btn-small">Message Now</a>
+</div>
+
+<div id="g1" class="gallery-overlay"><span class="close-btn" onclick="hideGallery('g1')">&times;</span><div class="gallery-content">
+  <h2>Heavy Hit Concept</h2>
+  <img src="image_1bbc94.jpg"><img src="image_1bbc76.jpg"><img src="image_1bbc19.jpg">
+</div></div>
+
+<div id="g2" class="gallery-overlay"><span class="close-btn" onclick="hideGallery('g2')">&times;</span><div class="gallery-content">
+  <h2>Arzag Lounge</h2>
+  <img src="arzag_1.jpg"><img src="arzag_2.jpg"><img src="arzag_3.jpg"><img src="arzag_4.jpg"><img src="arzag_5.jpg">
+</div></div>
+
+<div id="g3" class="gallery-overlay"><span class="close-btn" onclick="hideGallery('g3')">&times;</span><div class="gallery-content">
+  <h2>Office Execution</h2>
+  <img src="image_1bbc52.jpg"><img src="image_1bbbdc.jpg"><img src="image_1bbbbb.jpg">
+</div></div>
+
+<div id="g4" class="gallery-overlay"><span class="close-btn" onclick="hideGallery('g4')">&times;</span><div class="gallery-content">
+  <h2>Technical Details</h2>
+  <img src="image_1bb8b3.jpg">
+</div></div>
+
+<footer><p>© 2026 Mohamed Ismail</p></footer>
+
+<script>
+  function showGallery(id) { document.getElementById(id).style.display = 'block'; document.body.style.overflow = 'hidden'; }
+  function hideGallery(id) { document.getElementById(id).style.display = 'none'; document.body.style.overflow = 'auto'; }
+  function setLang(l) {
+    const isEn = l === 'en';
+    document.querySelectorAll('.en').forEach(e => e.style.display = isEn ? 'block' : 'none');
+    document.querySelectorAll('.ar').forEach(e => e.style.display = isEn ? 'none' : 'block');
+    document.body.style.direction = isEn ? 'ltr' : 'rtl';
+  }
+  function toggleTheme() {
+    const isLight = document.body.classList.toggle('light-theme');
+    document.getElementById('themeIcon').innerHTML = isLight ? '🌙' : '☀️';
+  }
+</script>
+</body>
+</html>
